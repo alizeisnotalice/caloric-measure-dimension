@@ -1,10 +1,12 @@
 # A uniform dimension gap and a supercritical example for caloric exit measure
 
-This research manuscript studies finite Brownian first-exit laws from arbitrary open space-time sets. In every space dimension \(n\ge 1\) it gives
-\[
+This research manuscript studies finite Brownian first-exit laws from arbitrary open space-time sets. In every space dimension $n\ge 1$ it gives
+
+$$
  n+1+\frac{1}{11655}<d_{\mathrm{cal},n}\le n+\frac{4}{3}.
-\]
-Here \(d_{\mathrm{cal},n}\) is the supremum of the upper parabolic Hausdorff dimension of the finite first-exit law. The upper bound uses a space-time contact argument. The lower bound comes from an intermittent Cantor obstacle with a fixed pole and a deterministic deadline.
+$$
+
+Here $d_{\mathrm{cal},n}$ is the supremum of the upper parabolic Hausdorff dimension of the finite first-exit law. The upper bound uses a space-time contact argument. The lower bound comes from an intermittent Cantor obstacle with a fixed pole and a deterministic deadline.
 
 **Read:** [Paper (PDF)](paper/paper.pdf) · [LaTeX source](paper/main.tex) · [Proof roadmap](blueprint/README.md) · [Theorem map](blueprint/THEOREMS.md) · [Reproduction guide](REPRODUCE.md)
 
