@@ -1,0 +1,83 @@
+\section{Intermittent Cantor absorption}\label{sec:lower}
+We use one spatial coordinate and elapsed time \(u\). Set \(d=2^{-18}\), \(\rho=2^{-48}\), \(\lambda_j=\rho^{j-1}\), \(P=50\), and
+\[
+ C=\left\{-d\sum_{j\ge1}b_j\lambda_j:b_j\in\{0,1\}\right\}.
+\]
+Use independent stationary Poisson proposal processes at level \(j\) of rate \(\lambda_j^{-2}\). Accept a proposal only after a dead time of \(P\lambda_j^2\) since the preceding acceptance. The two-sided accepted process is defined pathwise from any sufficiently early empty proposal bin of length \(P\lambda_j^2\). Each accepted point opens a time interval of length \(\lambda_j^2\). At stage \(j\) the absorbing set is \(C\) times the set of times outside the openings of levels \(1,\dots,j\). Let \(\tau_j\) be the first hit from \((1,0)\), \(Z_j\) the joint exit position and time, and \(f_{j,e}\) its conditional time density at the spatial label \(e=(b_1,\dots,b_j)\), given the clocks. Stage zero has the free first-passage density to 0. Write \(E_j=\E\sum_e\int f_{j,e}^{1+\theta}\) for the expectation over the clocks.
+
+\subsection{Power contraction for the first-hit law}
+The following estimates are detailed in the proof supplement. We state the transfer bounds and how they enter the power inequality, including the treatment of older windows.
+
+For two isolated absorbing points separated by \(d\) in units of \(\lambda_j\), the steady pure-input calculation uses the return flux
+\[
+ j(r)=\pi^{-1}(r^{-1/2}-\arctan(r^{-1/2})),\qquad r>0 .
+\]
+This is the integrated ray first-passage kernel for a unit cohort released during an opening. The return to the other ray uses the shifted first-passage kernel. The part still between the points at closure contributes the two Dirichlet interval fluxes. With \(v_0=2^{-18}\) and \(h(y)=y\log y\), the ideal-pair integral is
+\[
+ \int_{v_0}^{7} \big[h(1+j(v^2))+h(j(v^2))\big]\,2v\dd v.
+\]
+The short-time truncation, shifted flux and returns from earlier openings have a signed total cost bounded by
+\[
+ 4v_0(1+\log(1/v_0))+\frac7{360}+120d+4(1+1/360)d .
+\]
+For the last term, beyond unit lag, the actual fluxes \(F,R\) satisfy \(FR<e^{-2}\). A common increment on both labels contributes at most zero to \(h(F)+h(R)\). Each release incurs integrated imbalance at most \(2d\), from the bound \(d r^{-3/2}\) at lags \(r\ge1\). Stationary mass transport charges the imbalance once to the release cycle. Passing from \(h\) to the \((1+\theta)\)-power costs at most \(\theta(1024+6\cdot51)/2\) in the integral after division by \(\theta\). The sum of the ideal integral and these costs is strictly less than \(-g\), with \(g=149656482627/10^{12}\). A directed rational sum and a second interval sum verify this inequality. In each panel \(j(v^2)\) is decreasing and \(h(1+y)+h(y)\) is convex, so endpoint bounds enclose the entire integral from above. Reflection of the pair, stationarity with mean cycle length 51, and weighted Jensen give an averaged \(L^q\) operator bound \(1-g\theta/(51q)\), where \(q=1+\theta\). The estimate holds for arbitrary two-label incident time densities.
+
+The first transfer replaces isolated pairs by the point array of Cantor representatives. Put \(D=2^{28}-1\). Distinct parent groups are separated by more than \(4D\) in gate units. Before closing an open window, the probability of displacement across the intervening range is bounded by a Brownian maximal estimate. After closure the corresponding bound is the one-dimensional gambler's ruin estimate. The probability of another release on a prospective leg is at most \(2/(7\pi)\). Combining the two spatial estimates and summing the legs gives \(L^1\) error at most \(5/D\) for open inputs. A closed input is absorbed immediately. Since the new clock is independent of the older environment and its input time, the averaged error is bounded by \(b_1=5/(51D)\).
+
+The second transfer restores the Cantor tails within each label. Their diameter in gate units is bounded by twice \(\epsilon=d\rho/(1-\rho)\). Comparing the kernels in matching complementary intervals gives averaged \(L^1\) error at most \(b_2=2048(2+1/d)\epsilon/P\). The transfer couples the joint output of time and label. The exact next starting location within the compact label is sampled from its conditional law. The strong \(L^{3/2}\) difference norms for the two transfers are bounded by \(2^{14}\) and \(2^{32}\). These bounds use the same short-time heat envelopes for every starting mark in its group. For a late prospective return from a point at distance \(\delta_x\) from a static obstacle, survival to \(r/2\) costs at most \(\delta_x/\sqrt r\), and the free flux at one endpoint over a further \(r/2\) is at most \(1/(2r)\). This supplies the \(r^{-3/2}\) tail used to sum earlier cohorts.
+
+At the actual stage-\((k-1)\) hit all older masks are closed. Run first with mask \(k\) along the same Brownian path. If an older mask is open at the resulting hit, take the smallest such index \(l\), and resume with the list \(l,\dots,k\). Each correction strictly decreases the smallest index. Inclusion of the targets implies that a run reaching its final corrected hit has reached the true first hit for stage \(k\). On the event of finishing with index \(l\), its output is dominated as a measure by the first-hit kernel of the list \(l,\dots,k\) from the original contact.
+
+The list estimates come from a uniform anchor trial. Among the simultaneous closing times within \([u+\lambda_m^2,u+5\lambda_m^2]\) one constructs a probability with interval mass at most \(6(v/\lambda_m^2)^{3/4}\) for interval lengths \(v\le\lambda_m^2\), retaining half the children at each subdivision. Its heat potential gives probability at least \(2^{-12}\) of capture at a starting anchor. Trials separated by free returns give the Laplace defect bound \(\min(1,2^{16}\lambda_m/H)\) at Laplace parameter \(H^{-2}\) for a run testing \(m,\dots,k\). For an older untested level \(l<m\) to intervene there must be a proposal during the run. Conditional on the joint past, its future proposals are independent of the run. Taking \(H=\lambda_l\) bounds this step probability by \(65536\rho^{m-l}\). Summing decreasing chains gives a visit bound \((65537\rho)^{k-l}\). The \(L^{3/2}\) bound for a list is \(2^{100}(\lambda_l/\lambda_k)^4\). It uses the one-dimensional kernel bounds, the sparse number of Cantor groups per spatial interval, and summation of the older releases.
+
+The \(L^1\) estimates apply to time-dependent entrance marks measurable in the joint past. The conditional densities can be obtained from left difference quotients of the old labelled time measures. For the interpolation, input powers retain that same adaptivity. Write \(\alpha=3/q-2\) and \(w=65537^\alpha\rho^{5\alpha-4}\). The total \(L^q\) norm error is bounded by
+\[
+ b_1^\alpha 2^{14(1-\alpha)}
+ + b_2^\alpha 2^{32(1-\alpha)}
+ + 2^{100(1-\alpha)}\,\frac{w}{1-w}
+ <\frac{607}{10^{12}} .
+\]
+The last term sums the interpolated list errors. The numerical inequalities are rationally certified by bounding each small exponent loss with \(2^x\le 1+x\) for \(0\le x\le1\). Since \(g\theta/(51q)-607/10^{12}>\gamma\), the stage norm factor is at most \(1-\gamma\). Raising it to \(q\) and using the free first-arrival bound \(E_0\le4\) yields
+\begin{equation}\label{eq:contraction}
+ E_j\le 4(1-\gamma)^j .
+\end{equation}
+
+\subsection{A fixed calendar and the exit ball estimate}
+Put \(A=16+6/\theta\), \(R_j=j^{16}\lambda_j\) and \(N=256\). Clip the stage hits at time 7 to give \(W_j\), and let \(\nu_j\) be the sublaw of stage hits strictly before that time. For continuous piecewise linear cutoffs \(\psi_0=1\) on \([0,3]\) and zero on \([4,\infty)\), and \(\chi_0=0\) on \([0,1/8]\) and one on \([1/4,\infty)\), define
+\begin{align*}
+ A_j&=j^{-A\theta}R_j^{-s_\star\theta}
+ \int\left(\int\psi_0(d_*(z,y)/R_j)\dd\nu_j(y)\right)^\theta\dd\nu_j(z),\\
+ B_j&=\E_B\chi_0(d_*(W_j,W_{j+1})/R_j).
+\end{align*}
+Here \(\E_B\) keeps the calendars fixed and uses the same Brownian path for both outcomes. In a spatial bin of length \(R\ge\lambda_j\) there are at most \(8R/(d\lambda_j)\) labels. Partitioning into boxes of side \(R\) and time length \(R^2\), H\"older on labels and time bounds the sum of the box masses to power \(q\) by \((8R/(d\lambda_j))^\theta R^{2\theta}\sum_e\int f_{j,e}^q\). A radius \(4R\) ball meets at most \(11\cdot35\) neighboring boxes. Subadditivity at \(\theta<1\) and discrete H\"older introduce the factor 385 in the expectation of \(A_j\). Substitution of \eqref{eq:contraction} and \(\lambda_j^{(s_\star-2)\theta}=(1-\gamma)^{j-1}\) gives \(\E A_j\le 2^{12}j^{-6}\).
+
+For \(B_j\), summing the anchor Laplace defects of all finer-clock runs, with the visit probabilities above, bounds the defect by \(512\sqrt{\lambda_{j+1}/H}\). Indeed each run costs at most \(256\sqrt{\lambda_m/H}\), and summing over older indices adds the factor \((1-65537\sqrt\rho)^{-1}<2\). Take \(H=j^{12}\lambda_j/16\). Delays exceeding \(H^2\) have probability bounded by twice the Laplace defect. On smaller delays, the time displacement has square root at most \(R_j/16\) and the Brownian maximal bound for a spatial displacement exceeding \(R_j/8\) is \(2j^{-8}\). The same argument holds when the second hit is clipped. Thus \(\E B_j\le4096\sqrt\rho\,j^{-6}+2j^{-8}\le3j^{-6}\).
+
+The calendar is chosen on \([0,7]\) from the compact product of ordered finite start lists for each level, with endpoints in \([-\lambda_j^2,7]\) and spacing at least \(P\lambda_j^2\). Its cost is \(\mathcal G=\sum_{j\ge1}j^4(A_j+B_j)\). Under the stationary law the mean is less than \(2^{14}\), with expected tail at most \((2^{12}+3)/J\) beyond level \(J\). The finite-stage costs are continuous in the relevant lists. At every limiting switching time the free Brownian position misses the spatial null set \(C\) almost surely, and by continuity it misses \(C\) in a neighborhood of that time. Thus the clipped outcomes eventually agree under convergence of the lists. The cost \(\mathcal G\) is lower semicontinuous by nonnegativity. To specify a calendar, partition successively by the counts of the next level and bisect all introduced start coordinates. At depth \(m\) use the first strict certified comparison, in increasing precision with lexicographic tie-breaking, selecting a child whose conditional mean cost is below \(2^{14}+1-2^{-m}\). Such a child exists since this threshold increases. The tests use the explicit tail just given and finite-stage Brownian integrals. Polygonal Brownian approximation with a reflection tail bounds failed path tubes. On surviving tubes, separation certifies absence of contact while a crossing of an explicit endpoint of a Cantor gap certifies presence within a constant mask interval. At switching times the null-set observation above applies. These tests converge almost surely as the tube radius shrinks and the time mesh is refined. The supplement details the effective interval integration. Compactness and bisection give a unique limit, at which \(\mathcal G\le 2^{14}+1\).
+
+In physical coordinates take the pole component of \(\{t>-7\}\) with the limiting closed obstacle removed, using \(t=-u\). The nested closed clipped targets and continuity identify the limit of the stage exits with the true exit. From the pole the particle reaches 0 by time 1 with probability greater than \(1/4\). The uniform anchor trial then gives capture by time 6 with probability greater than \(2^{-14}\), including paths already captured. The probability of capture before \(1/128\) is at most \(2e^{-32}<2^{-31}\) by reflection. At stages \(j\ge N\), discard exceptions to \(\nu_j(B_*(W_j,3R_j))\le j^A R_j^{s_\star}\) and \(d_*(W_j,W_{j+1})<R_j/4\). On the pre-floor event the total probability discarded is bounded by \((2^{14}+1)/N^4\) by the cost and Markov's inequality. The retained mass is greater than \(2^{-15}\).
+
+On retained paths the limit lies within \(R_j\) of the stage hit since \(R_{j+1}/R_j<1/2\). A ball of radius \(R_j\) about a retained endpoint therefore has submeasure at most \(j^A R_j^{s_\star}\), by comparison with the stage ball of radius \(3R_j\). For arbitrary centers double the radius around a retained point. If \(R_{j+1}<2r\le R_j\), use \(R_j<2r/\rho\) and \(j\le\log(e/r)\), the latter from \(R_j\le(2^{16}\rho)^{j-1}\). Radii with \(2r>R_N\) are bounded by the total mass. The constant in Theorem~\ref{thm:lower} for \(n=1\) can thus be taken to be \(C_1=\max((2/\rho)^{s_\star},(2/R_N)^{s_\star})\). Appending \(n-1\) free independent coordinates leaves the first-exit time unchanged. On the retained time range each conditional Gaussian density is at most 4. Hence the ball estimate gains a factor \((8r)^{n-1}\), with \(C_n=8^{n-1}C_1\). Finally \(48\theta\log2<11655\gamma\) and \(-\log(1-\gamma)>\gamma\), proving the strict dimension inequality.
+
+\section{Consequences at codimension one}\label{sec:app}
+In a static half-space let the pole have normal height \(a>0\) and tangential coordinate \(X'\). The joint density of tangential exit \(y\) and elapsed time \(u>0\) is
+\[
+ a(4\pi)^{-n/2}u^{-(n+2)/2}
+ \exp\!\left[-\frac{a^2+|y-X'|^2}{4u}\right].
+\]
+The reflection principle gives the normal first-passage density, and independence gives the conditional tangential Gaussian. Strict positivity and the \(r^{n+1}\) volume scaling of the boundary metric give upper dimension exactly \(n+1\). Theorems~\ref{thm:upper} and~\ref{thm:lower} give the bounds
+\[
+ n+1+\frac1{11655}<d_{\mathrm{cal},n}\le n+\frac43 .
+\]
+In particular the half-space value is exceeded even when there is a single spatial coordinate. For a power bound at exponent \(n+1+1/11655\) on all radii use
+\[
+ \max\!\left\{1,C_n e^\Delta(A/(e\Delta))^A\right\},
+ \qquad \Delta=s_\star-2-1/11655 .
+\]
+This follows by maximizing \(u^A e^{-\Delta u}\) with \(u=\log(e/r)\) for small radii, and using total mass at most one for \(r>1\). The optimal ambient deficit remains undetermined.
+
+\begin{thebibliography}{9}
+\bibitem{BG} M. Badger and A. Genschaw, \emph{Hausdorff dimension of caloric measure}, American Journal of Mathematics \textbf{147} (2025), 465--502. \href{https://arxiv.org/abs/2108.12340}{arXiv:2108.12340}.
+\bibitem{CS} M. J. Colbrook and S. Sadeghi, \emph{A dimension-independent gap for harmonic measure}, 2026. \href{https://arxiv.org/abs/2612.11001v1}{arXiv:2612.11001v1}.
+\bibitem{LVV} J. L. Lewis, G. C. Verchota, and A. L. Vogel, \emph{Wolff snowflakes}, Pacific Journal of Mathematics \textbf{218} (2005), 139--166. \href{https://msp.org/pjm/2005/218-1/pjm-v218-n1-p08-p.pdf}{Publisher's version}.
+\end{thebibliography}

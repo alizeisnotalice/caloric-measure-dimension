@@ -1,0 +1,46 @@
+# Late returns to the two sides have integrable label imbalance
+
+Use \(P=101\), exponential wait of mean \(4\), \(M=66,\ d=2^{-18},\theta=2^{-21}\), and the deterministic clock selection with a floor from [R54](faster-renewal.md). The new estimates prove a true stage power loss \(\gamma=\theta/560\). In particular
+\[
+ n+1+1/26000<n+1-\frac{\log(1-\gamma)}{66\theta\log2}\le d_{\mathrm{cal},n}.
+\]
+There is a single specified calendar with a positive true-exit \(2+1/26000\)-Frostman component in one space dimension. The two distinct side labels are essential to the entropy estimate.
+
+**Incidence at a short spacing.** In the isolated pure-pair problem begin with unit incident time density at the front. The total prospective return-leg density at lag \(r'\ge1\) after closure is at most \((r')^{-3/2}/3\) by the two rays and the pocket in [R42](return-tail-budget.md). In particular during a later opening the sum of all contributions from earlier openings is bounded by \(cB\) when \(B\) bounds the attempted input density in each of those earlier openings. Here
+\[
+ c=\tfrac13\sum_{k\ge1}(kP-1)^{-3/2}
+       \le\tfrac13\,\zeta(3/2)/1000,\qquad \zeta(3/2)<17/6 .
+\]
+The last inequality follows by isolating \(k=1,2\) and integrating the decreasing summand from 2 to infinity. For \(e=1/990\), \((1+e)c<e\). Induct from finitely many previous cohorts, then pass to the increasing limit. Total attempted density in an opening is at most \(1+e\); the density from all openings older than the immediately preceding one in a closed phase is at most \(e\) by the same separation. A path after release has probability at most \(2/(\pi\sqrt{P-1})<1/15\) of needing another release by [R42](return-tail-budget.md), so its mean number of releases is at most \(15/14\) and eventual absorption holds.
+
+**Comparison of the side labels.** At closed-phase lag \(r\ge1\) denote the true stationary front and rear fluxes by \(F,R\). In each release with residual free duration \(h\), a single outer-ray term is at most the matched ray kernel; the shifted ray uses \(g_h(z+d)\le g_h(z)\) for \(z\ge0\). Integrating the matched ray kernel over \(0<h<1\) gives \(j(r)=(r^{-1/2}-\arctan(r^{-1/2}))/\pi\). The pocket term at each endpoint is bounded by \(8d^2/(\pi^3r^2)\) from the differentiated sine-kernel bound for one particle (use \(e^{-u}\le2/u^2\)). Including older returns shows that
+\[
+ R,\ F-1\le (1+e)(j(1)+8d^2/\pi^3)+e<9/100 .
+\]
+Only the permanently incident front gets the unchanged unit direct flux. In particular \(FR<1/8<e_{\rm Euler}^{-2}\). Write \(\ell(y)=y\log y\), with \(\ell(0)=0\). For nonnegative increments \(u,v\) from any nonnegative baseline \((F-u,R-v)\) to these *capped final fluxes*,
+\[
+   \ell(F)+\ell(R)-\ell(F-u)-\ell(R-v)\le2|u-v|.                   \tag{1}
+\]
+Integrate the common increment \(\min(u,v)\) along the diagonal: the derivative sum is \(2+\log(xy)<0\) wherever both arguments are positive. The integral for the residual uses \(\ell'(x)\le1+\log(1.09)<2\). Improper integration from zero is valid. This lemma is used only for pure steady incidence; arbitrary inputs are handled later by conditional Jensen and reflection.
+
+For either starting endpoint the difference of the two outer-ray arrival kernels at \(r'\ge1\) is bounded by \(d/[4\sqrt\pi(r')^{3/2}]\): drop the Gaussian factor in the ray hitting density and use
+\[
+ \int_0^\infty z[g_h(z)-g_h(z+d)]\,dz
+   =\int_0^d zg_h(z)\,dz+d\int_d^\infty g_h(z)\,dz\le d/2 .
+\]
+The total of both pocket kernels is at most \(16d^2/[\pi^3(r')^2]\). Thus a single release has
+\[
+          |K_F(h,r')-K_R(h,r')|\le d(r')^{-3/2}\quad(r'\ge1).       \tag{2}
+\]
+
+**Assigning the error to its release cycle.** At \(1\le r\le100\) use as baseline the direct input plus the prospective returns of the pure unit incident cohort in the most recent opening. This entire temporal range precedes any next opening. At \(r>100\) in a still-closed phase use baseline \((1,0)\). All increments are nonnegative, coming from additional releases in the current opening and/or previous releases. At these lags every additional leg has post-closure lag \(r'\ge1\).
+
+For clarity, for each release at a fixed input side and time, send from its opening to the cycle of the prospective next static hit the nonnegative measure with density \(|K_F-K_R|\). Retain only closed hit times at which this cohort is counted as an increment in the specified comparison. The filter is the same on both labels, and depends on the schedule and the cohort classification, not on the hit side. A prospective hit inside an opening begins another release and does not count as an absorption on this leg. Every absorbed rerouting has a unique last release. By (2), the total charge sent by a release is at most \(2d\). Sum with the actual attempted release densities, whose total per starting cycle is at most \(1+e\). For each receiving time the absolute difference of the two increments is bounded by the sum of the received densities by the triangle inequality. Stationarity and Tonelli equate the expected total sent and received per Palm cycle (partition starts into unit intervals and translate the nonnegative terms, then divide by intensity). By (1) the mean late entropy cost beyond the two baselines is at most \(4(1+e)d\). This estimates imbalance even when an individual release was long before the receiving opening.
+
+**Signed entropy through lag 100.** Let \(v_0=2^{-10}\). For \(0<r<v_0^2\) the true fluxes are individually \(\le r^{-1/2}\) by the short envelope in R42 and the above \(e\), costing at most \(4v_0(1+\log(1/v_0))\) in total. For \(v_0^2\le r<1\) the extra current mass is at most \(e\) and the old arriving mass at most \(e\). At each side the true flux is at most 2048, so the positive entropy cost of the increments is at most \(18e\). On the full interval \(v_0^2\le r\le100\) the R46 pulse comparison with \(\psi(j)=(1+j)\log(1+j)+j\log j\) costs at most \(13(10d+24d^5/v_0^4)\). Indeed integrate the shifted-ray error \(d/(2\sqrt{\pi r})\) and the two pocket bounds \(24d^5/r^3\). The actual pulse and unshifted arguments here belong to \([10^{-5},2048]\) by the lower comparison \(j_d\ge(1-3(1+100)d)j\) of R46. Beyond 100 the chosen baseline has zero entropy.
+
+The cycle mean of the Taylor curvature integral is at most \(1024+6(P+4)\): the true flux on \(0<r<1\) is at most \(2/\sqrt r\) on each label, and on \(r\ge1\) both fluxes are at most 2, as in R46. The [certificate](../computation/signed-returns.py) subtracts all preceding errors and \(\theta(1024+6(P+4))/2\) from the negative signed integral. It encloses \(\int_{v_0}^{10}2v\psi(j(v^2))dv\) by endpoint maxima on 848 panels via rational arctangent and log bounds. A second implementation uses 2120 panels and interval arithmetic at 40 decimal places. Both give a strict lower bound \(19/100\) for the mean cycle power gain divided by \(\theta\); the rational lower bound alone is \(47531852879/250000000000\). The accepted intensity is exactly \(1/(P+4)=1/105\).
+
+**Actual array and multilevel transfer.** In R28's long array bound keep the factor \(256\sqrt h\) for rows and columns. In R29 the long column bound before simplification is \(256\sqrt h+128\epsilon_0\) for hull radius \(\epsilon_0<2^{-83}\); the row bound is at most \(4\sqrt{2h}\). Integrating across the full unit opening in residual duration gives a constant \(<171\) for each of these bounds, independently of the marks. Then \(2\cdot171\sum_{k\ge1}(101k-1)^{-3/2}<1\) recovers the same opening-attempt ceiling of 2 for these arrays. Thus R28's \(H=2+64/\sqrt r\) and R29's \(2^{16}(1+r^{-9/16})\) still apply pointwise. Their required normalized \(3/2\)-moment bounds hold by \((a+b)^{3/2}\le2(a^{3/2}+b^{3/2})\): the mean per time of \(r^{-u}\) over closed phases is at most \(1+1/[105(1-u)]\) for \(u=3/4,27/32\), by splitting at one. These bounds give the strong difference norms \(2^{14},2^{32}\) used in R54. Coupling the point-array error costs at most \(22/D\) in variation for \(D=2^{45}\), since \(2(15/14)(8/D^2+2/D)\le22/D\). R29's spatial variation coefficient is at most \(2048(2+1/d)/P<2^{23}\). Interpolation at \(\alpha=3/q-2\) bounds the two norm errors by \(2^{-39},2^{-59}\).
+
+For ancestral delays the proposal rate is \(1/(4\lambda_l^2)\); R31's raw-arrival probability is bounded by \(32768\,\rho^{m-l}\). The same \(w=32769\,2^{-64}\) and total error \(<2^{-47}\) suffice as in R54. Minimum spacing still retains at least half the temporal children per generation; the capture and \(512\) Laplace estimates persist. The residual opening law in the R32 strong estimate has density \(1/105\) on \((0,1)\). Combining with the pure norm gain gives loss in the true \(q\)-power at least \(\theta/560\), by the exact inequalities in the checker. For \(\varepsilon=1/26000,\xi=\varepsilon/1024\), the R33 scale cost is less than \(0.99\gamma\). R34's deterministic selection works with budget \(2^{160}\) and empty-bin reset probability \(e^{-101/4}\). The pole \((1,0)\) has positive capture probability \(>2^{-14}\) by 6, and the terminal floor stops all paths by 7. Apply the same-particle all-scale comparison and the independent-coordinate lift as in R54. The [R38](screen-essential-boundary.md) exceptional-set count also remains valid since \(5(1+\rho^2)<101\).

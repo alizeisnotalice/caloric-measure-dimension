@@ -1,0 +1,2 @@
+SymPy 1.14.0 seed 351217; 72 exact determinant and trace checks
+ambient gap 2/3 one-space upper bound 7/3

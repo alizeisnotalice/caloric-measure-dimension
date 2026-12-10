@@ -1,0 +1,5 @@
+rational panels 10624 cycle gain per theta > 149656482627/1000000000000
+independent interval panels 13280 gain lower estimate [0.149956554624730961737228243455849703863908576, 0.149956554624730961737228243455849703887042511]
+q-norm transfer error < 607/1000000000000
+true stage q-power loss >= 1/45912000
+dimension excess > 1/11655; Frostman mass in every dimension > 1/32768

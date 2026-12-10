@@ -1,0 +1,33 @@
+# Exact phase-averaged operator norm for a pair of absorbing screens
+
+Fix **any** \(\lambda>0\). In elapsed time two fixed positions \(0,-d\lambda\) absorb except in their common periodic openings of duration \(\lambda^2\) and period \(P\lambda^2\), where \(P=2^{32}\) and \(d=2^{-32}\). Translate the schedule by a single phase \(\phi\) uniform over its full period. The input functions \(f_+,f_-\ge0\) describe first attempts at the two sites of the continuously closed reference pair from the corresponding outer sides. They are independent of this choice of phase, but may vary on **any** time scale and may overlap in arbitrary proportions. Take \(f=f_++f_-\in L^1(\mathbb R)\cap L^q(\mathbb R)\), \(q=1+\theta,\theta=2^{-58}\). Each attempt in a closed phase stops there. Each attempt in an opening is released and then counted at the true first absorption on this pair. Denote the output time densities on its actual sites by \(F_{\phi,i}\).
+
+**Theorem.** For inputs of total mass one this gives mass one for every phase. With \(a_i^+\) the unit right-incidence periodic response in [round 24](macroscopic-gate-limit.md), set \(C_q=P^{-1}\int_0^P\sum_i(a_i^+)^q\). Then
+\[
+ \mathbb E_\phi \int_{\mathbb R}\sum_i F_{\phi,i}(t)^qdt
+ \le C_q\int_{\mathbb R} f(t)^qdt,\qquad
+ C_q\le1-\frac{1}{6\cdot2^{90}} .
+\]
+The uniform constant \(C_q\) in this operator inequality is optimal, including for pure one-sided inputs. In particular at every chosen scale there is a deterministic phase satisfying the upper bound. For a fixed right pole at positive distance from the pair, the input is the original front first-hit law and the output is exactly its first exit in the open screen domain; this follows by stopping on first arrival and using the strong Markov property. The phase can be chosen after specifying the pole. Any finite train end is unnecessary in this periodic case: every release has probability at least \(99/100\) of actual absorption before the next window, and its prospective closed-pair hitting time is a.s. finite, as shown in round 24.
+
+## Reflection across the middle of the gap
+
+By parabolic scaling take \(\lambda=1\) for the argument. For an input at time \(s\), let the two output kernels from the right site be \(K_{\rm same}(s,dt),K_{\rm opp}(s,dt)\). They are swapped for left-site input. There is a measure inequality \(K_{\rm same}(s,\cdot)\ge K_{\rm opp}(s,\cdot)\), including the instantaneous direct hit when the pair is closed. Indeed an opposite-site absorption requires a prior visit to the midpoint. Condition on the first such visit before killing. Future Brownian reflection about the midpoint preserves the entire time schedule and swaps the two labels, so this portion has the same time law on both sites. Before a midpoint visit only the starting site can absorb. This proves the inequality also for repeated releases.
+
+For mixed input, the total output on both labels is the same as for pure right input \(f\). Its label difference is the signed measure \((K_{\rm same}-K_{\rm opp})(f_+-f_-)\), in the notation of kernel integration in \(s\); its absolute variation is dominated by \((K_{\rm same}-K_{\rm opp})f\). Thus, at almost every output time, the absolute difference of the two densities is at most the pure-right difference. Convexity of \(x^q\) at fixed sum now bounds the mixed sum of powers pointwise by the pure-right sum. This permits arbitrary time dependence of the incoming side. The needed absolute continuity follows first for bounded input by domination by the locally integrable steady response, then by increasing truncation.
+
+## Weighted Jensen and phase invariance
+
+Let \(K_{\phi,i}(s,dt)\) denote the pure-right kernel and \(T_{\phi,i}\) its positive action on input functions. The output from constant input one over the whole real line is \(a_{\phi,i}(t)=a_i^+((t-\phi)\bmod P)\) by the cohort decomposition in round 24. Disintegrate the nonnegative measure \(ds\,K_{\phi,i}(s,dt)\) over \(t\); its marginal is \(a_{\phi,i}(t)dt\). Jensen for the resulting conditional probability on \(s\) gives
+\[
+       (T_{\phi,i}f(t))^q \le a_{\phi,i}(t)^{q-1}\, T_{\phi,i}(f^q)(t).
+\]
+Use zero when the marginal is zero. Versions of the weights can be chosen periodically; changing a representative on a null set affects the integral for almost no input \(s\). Unbounded inputs follow by truncation and Tonelli.
+
+The sum of the phase-averaged integrals \(\mathbb E_\phi\sum_i\int a_{\phi,i}(t)^{q-1}K_{\phi,i}(s,dt)\) is constant in \(s\) by translation covariance of the kernels and the uniform phase. To evaluate it, integrate over input phase \(s\in[0,P)\) for the untranslated schedule and fold all output periods onto \([0,P)\). The folded single-cohort measure has density \(a_i^+\): translating the input interval backwards by each whole period and summing is exactly the definition of that steady response. Hence the constant is \(P^{-1}\sum_i\int_0^P(a_i^+)^q=C_q\). Tonelli proves the stated upper bound. The argument is unchanged after scaling to physical time, since stationary unit incidence produces the same dimensionless periodic density pulled back to the scaled phase.
+
+For sharpness use pure input equal to one on \(N\) consecutive periods and zero elsewhere. For any phase shift at least \(N-1\) full periods lie inside the input block. On them the responses in successive periods dominate the growing partial steady profiles from unit cohorts starting at the first full period. By \(L^q\) convergence in round 24, the average of these period integrals tends to \(P C_q\) as \(N\to\infty\), uniformly in phase. Divide by the input power \(NP\). The ratio has liminf at least \(C_q\), proving optimality.
+
+## What can already be iterated at a fixed scale ratio
+
+As an operator on densities, split each output label into a new isolated pair at each next generation. The incoming flux at that node is the previous labelled output. Conditional on the previous phases it is independent of the new uniform phase. Thus the expected sum of all generation-\(k\) powers is at most \(C_q^k\int f^q\), even if the spatial scales are a prescribed geometric progression. A common independent new phase across all nodes of one level also suffices by linearity of expectation. This assertion uses the composition of the isolated hitting kernels. In a geometric domain an arrival can see a different parent after release, a new rear site can be hit before an ancestral front, or the parent itself can open again. Round 25 controls these effects for a prescribed finite array in the fine-scale limit. A relative estimate for them at a single fixed ratio through all generations would be needed to make this contraction prove a dimension greater than two.

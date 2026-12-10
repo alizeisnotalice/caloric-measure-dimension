@@ -1,0 +1,133 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,d}
+\newcommand{\dimup}{\overline{\dim}_{H,p}}
+\title[Dimension of caloric exit measure]{A uniform dimension gap and a supercritical example for caloric exit measure}
+\date{December 10, 2026}
+\subjclass[2020]{Primary 31B15, 35K05. Secondary 28A78, 60J65.}
+\keywords{Caloric measure, parabolic Hausdorff dimension, first passage, Brownian motion}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+The finite first-exit law of space-time Brownian motion from an arbitrary open subset of \(\R^n\times\R\) has a full Borel carrier of parabolic Hausdorff dimension at most \(n+4/3\). The bound uses a nonnegative survival density and a space-time contact map. In one space dimension we construct a time-dependent Cantor obstacle whose exit law has upper parabolic Hausdorff dimension strictly greater than \(2+1/11655\). The paths start at a fixed pole and exit by a deterministic deadline. A positive part of the actual exit law obeys a quantitative small-ball estimate. Independent spatial Brownian coordinates lift this lower bound to every space dimension.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+In physical coordinates the process associated with the heat equation is
+\(Z_u=(X+\sqrt2B_u,T-u)\), where \(B\) is standard \(n\)-dimensional Brownian motion. Its first exit from an open set \(\Omega\subset\R^{n+1}\) defines a finite measure \(\mu\) on the event of finite exit. For positive exit probability the conditioned law has the same full carriers. Given the metric
+\[
+ d_p((x,t),(y,s))=|x-y|+|t-s|^{1/2},
+\]
+write \(\dimup\mu\) for the infimum of the Hausdorff dimensions of its full Borel carriers, and \(d_{\mathrm{cal},n}\) for the supremum of this quantity over all open domains and poles with positive finite exit probability.
+
+Badger and Genschaw proved an upper bound \(n+2-\beta_n\), \(\beta_n>0\), for caloric measure under their regularity hypothesis on the essential boundary \cite[Theorem 1.1(ii)]{BG}. They also compared the best such gap with the elliptic Bourgain gap \cite[Section~6]{BG}. Stationary cylinders provide a link to elliptic harmonic measure. In particular the higher-dimensional Wolff examples give caloric measure above parabolic codimension one in space dimensions at least three \cite{LVV}. In a static half-space, the dimension is exactly \(n+1\). We ask how much of the ambient gap survives uniformly in \(n\) for arbitrary open sets, and whether time dependence can force dimension above two when \(n=1\).
+
+\begin{theorem}\label{thm:upper}
+For every \(n\ge1\), every open \(\Omega\subset\R^{n+1}\), and every pole, the finite exit measure has a full Borel carrier of parabolic Hausdorff dimension at most \(n+4/3\). The same statement holds for the adjoint clock.
+\end{theorem}
+
+\begin{theorem}\label{thm:lower}
+Set \(\theta=2^{-17}\), \(\gamma=1/45912000\), and
+\[
+ s_\star=2-\frac{\log(1-\gamma)}{48\theta\log 2}.
+\]
+For each \(n\ge1\) there is an open set and a fixed pole with exit duration at most seven. Its first-exit law dominates a measure \(\sigma_n\) of mass greater than \(2^{-15}\) satisfying
+\[
+ \sigma_n(B_p(z,r))\le C_n r^{n-1+s_\star}[\log(e/r)]^{16+6/\theta},
+ \qquad 0<r\le1 .
+\]
+In particular \(n+1+1/11655<n-1+s_\star\le d_{\mathrm{cal},n}\).
+\end{theorem}
+
+The upper bound adapts the supporting-paraboloid argument of Colbrook and Sadeghi \cite[Section~3]{CS}. The temporal component of the contact map makes the trace term equal to the heat operator applied to the survival density. In the lower construction, opening a pair of adjacent absorbers redistributes the exit flux between the two sites. A strict power estimate persists when the pairs are replaced by compact Cantor groups and when an earlier clock reopens during the Brownian run.
+
+Section~\ref{sec:prelim} fixes the clock and density conventions. Sections~\ref{sec:upper} and~\ref{sec:lower} prove the upper bound and construct the lower example. The detailed transition-kernel estimates and arithmetic for the construction are part of the accompanying \href{https://github.com/alizeisnotalice/caloric-measure-dimension/tree/main/supplement}{proof supplement}. Section~\ref{sec:app} gives consequences at the codimension-one threshold.
+
+\section{Preliminaries}\label{sec:prelim}
+Translate the pole to zero and work in elapsed time, so the process is \((\sqrt2 B_t,t)\). Reflection and translation are isometries. We use parabolic boxes \(Q(z,r)=\{w:d_*(z,w)<r\}\) with \(d_*((x,t),(y,u))=\max(|x-y|,\sqrt{|t-u|})\). Then \(d_*\le d_p\le 2d_*\).
+
+Write \(W(x,t)=(4\pi t)^{-n/2}\exp(-|x|^2/(4t))\) for \(t>0\), and zero for \(t\le0\). For \(\tau\) the first exit time, define
+\[
+ G=W-W*\mu .
+\]
+The strong Markov property identifies \(G(\cdot,t)\) almost everywhere with the density of the particle at time \(t\) on \(\{\tau\ge t\}\). The expression defining \(G\) is upper semicontinuous off the pole for \(t>0\), since the zero-extended \(W\) is nonnegative and lower semicontinuous. Thus \(0\le G\le W\) there. In distributions away from the pole,
+\begin{equation}\label{eq:source}
+ (\Delta-\partial_t)G=\mu .
+\end{equation}
+All arguments use the unconditioned finite measure, which has total mass at most one.
+
+If \(\sigma\le\mu\) is nonzero and \(\sigma(Q(z,r))\le Cr^a\), the covering definition gives \(\dimup\mu\ge a\). A bound with an additional factor \([\log(e/r)]^b\) implies the same dimension inequality by testing every smaller exponent. A countable intersection of full Borel sets with dimensions decreasing to \(\dimup\mu\) gives a carrier at the upper dimension itself.
+
+\section{The ambient dimension deficit}\label{sec:upper}
+\begin{lemma}\label{lem:contact}
+Suppose \(n+1<a<\dimup\mu\) and put \(\delta=n+2-a\). There is a positive-mass compact set \(F\) in a time slab \(0<t_1\le t\le t_2\) such that, uniformly at \(z\in F\) and small \(r>0\),
+\[
+ \mu(Q(z,r))\le Cr^a,\qquad G(z)=0,\qquad
+ \sup_{Q(z,r)}G\le Cr^{2-\delta}.
+\]
+\end{lemma}
+\begin{proof}
+The five-ball covering lemma bounds the dimension of the infinite upper \(a\)-density set by \(a\). Indeed, disjoint balls with \(\mu(Q)>k r^a\) and arbitrarily small radii give an \(a\)-dimensional covering cost bounded by a constant times \(1/k\). The complementary set has positive mass by the definition of upper dimension. Uniformize the density bound and its radius cutoff on a positive-mass compact \(K\) in a positive-time slab. The measure \(\nu=\mu|_K\) then has the same growth bound at all centers, with an enlarged constant.
+
+The backward potential \(V(y)=\int W(z-y)\dd\nu(z)\) is bounded and continuous by dyadic summation using \(a>n\). It is backward caloric off \(K\) and vanishes above \(t_2\). Optional stopping on compact interior exhaustions, followed by bounded convergence at \(\tau\wedge(t_2+1)\), gives \(V(0)=\int V\dd\mu\). Tonelli's theorem gives \(\int G\dd\nu=0\). By nonnegativity and inner regularity choose a positive-mass compact \(F\subset K\) on which \(G=0\).
+
+For \(z\in F\), split the potential at distance \(4r\) from \(z\). At \(z\) the near integrals of the kernel and its spatial gradient cost \(O(r^{a-n})\) and \(O(r^{a-n-1})\), respectively. At \(w=z+(h,q)\in Q(z,r)\), omission of the nonnegative near integral in the upper bound on \(G(w)\) is valid. For the far part, use the spatial Hessian and time derivative bounds of order \(R^{-n-2}\) on each dyadic annulus of radius \(R\). The Taylor error is \(O(r^2\sum_{R\ge4r}R^{a-n-2}+r^2)=O(r^{2-\delta})\), with the sum taken up to the uniform density cutoff. Thus
+\[
+ 0\le G(w)\le h\cdot \left(\nabla W(z)-\int\nabla W(z-y)\dd\mu(y)\right)+Cr^{2-\delta}.
+\]
+With \(h=\pm re_i/2\) and \(q=0\), divide by \(r\) and send \(r\downarrow0\). The vector coefficient vanishes because \(2-\delta>1\).
+\end{proof}
+
+Fix \(\eta>0\), an open neighborhood \(U\) of \(F\) with \(\mu(\overline U\setminus F)\le\eta\), and a cutoff \(0\le\psi=\phi^2\le1\) supported compactly in \(U\) and equal to one near \(F\). Choose \(U\) in \(t>t_1/2\). For a nonnegative parabolic mollifier \(\Phi_\epsilon\) of unit mass, supported at radius \(\epsilon\), put \(v=G*\Phi_\epsilon+\epsilon^4\), \(f=\mu*\Phi_\epsilon\), and \(\ell=\log(1/\epsilon)\). In a neighborhood of the cutoff we have \((\Delta-\partial_t)v=f\). Define
+\[
+ I=\int\psi|\nabla v|^2/v,\qquad H=\int\psi f\log f,\qquad M=\int\psi f.
+\]
+The chain rule applied to \(v\log v-v\) gives \(I=-\int\psi f\log v+O_\psi(1)\). Here \(v\) is uniformly bounded for \(t\ge t_1/2\), by the heat kernel bound and the support of the mollifier. In the convolution band from a source on \(F\), \(v\le C\epsilon^{2-\delta}\) and \(f\le C\epsilon^{-\delta}\), by Lemma~\ref{lem:contact}. Globally \(f\le C\epsilon^{-n-2}\). Writing \(m=\mu(F)\) and decomposing the source into \(F\), \(U\setminus F\), and the complement of \(U\) yields
+\begin{equation}\label{eq:IHlimits}
+ \liminf_{\epsilon\downarrow0}I/\ell\ge(2-\delta)m,\qquad
+ \limsup_{\epsilon\downarrow0}H/\ell\le\delta m+(n+2)\eta .
+\end{equation}
+The complement of \(U\) contributes zero for sufficiently small \(\epsilon\). The lower estimate uses \(\psi=1\) on the band from \(F\) and the uniform upper bound on \(v\) for all remaining contributions. Also \(m\le M\le1\).
+
+\begin{lemma}\label{lem:entropy}
+For a fixed cutoff as above, \(I/2\le H+o(\ell)\) as \(\epsilon\downarrow0\).
+\end{lemma}
+\begin{proof}
+Let \(A=D_x^2v\), \(L=\max(\alpha_0,\lambda_{\max}(A),-v_t,|\nabla v|^2/(2v))\), and for \(\alpha\ge\alpha_0\) set
+\[
+ P_\alpha(x,t)=\left(x-\nabla v/\alpha,\,
+ t+v/\alpha-|\nabla v|^2/(2\alpha^2)\right).
+\]
+Every point \((p,b)\) in the cutoff support has a preimage with \(L\le\alpha\). To see this, start at \(t_1/2\) and take the first time the spatial maximum of \(t+v(x,t)/\alpha-|x-p|^2/2\) reaches \(b\). For large fixed \(\alpha_0\) the initial maximum is below \(b\), and at time \(b\) the competitor \(x=p\) gives at least \(b\). Boundedness of \(v\) permits maximization over a compact ball and ensures continuity of the maximum. At a maximizing point the first and second spatial variations give the spatial preimage equation and \(A\le\alpha\,\mathrm{Id}\). The competitor \(x=p\) at that time gives \(v\ge|\nabla v|^2/(2\alpha)\). The first reaching time gives \(v_t\ge-\alpha\) by comparing at the same \(x\) with earlier times. The preimages lie in a fixed bounded \(V\) with closure in \(t>t_1/2\), because the spatial displacement is \(O(\alpha^{-1/2})\) and the temporal displacement is \(O(\alpha^{-1})\).
+
+Row subtraction in the derivative matrix gives
+\[
+ J=\det DP_\alpha=(1+v_t/\alpha)\det(\mathrm{Id}-A/\alpha).
+\]
+On \(L\le\alpha\) the \(n+1\) factors are nonnegative and sum to \(n+1-f/\alpha\). The arithmetic-geometric mean bound gives \(0\le J\le\exp(-f/\alpha)\). In particular, \(f\le(n+1)L\). Put \(E_\alpha=1-\mathbf1_{\{L\le\alpha\}}J\). The area formula counting preimages gives
+\[
+ X_\alpha:=\int_V\psi E_\alpha
+ \le\int_V(1-E_\alpha)(\psi(P_\alpha)-\psi).
+\]
+On \(L\le\alpha\), the leading Taylor term for the cutoff difference is \((-\nabla\psi\cdot\nabla v+\psi_t v)/\alpha\). The error is bounded by \(C_\psi(|\nabla v|^2+v^2)/\alpha^2\), including the quadratic gradient in the temporal component. The integral of the leading term without \(1-E_\alpha\) is \(M/\alpha\) by \eqref{eq:source}. A larger cutoff tested against \((\Delta-\partial_t)v^2=2vf+2|\nabla v|^2\) shows \(\int_V|\nabla v|^2=O(1)\). Since \(|D\psi|\le C\sqrt{\psi}\) and \(E_\alpha^2\le E_\alpha\), Cauchy--Schwarz bounds the omitted leading term by \(C\sqrt{X_\alpha}/\alpha\). Absorption and substitution give \(X_\alpha\le M/\alpha+O(\alpha^{-3/2})\).
+
+On \(\alpha<L\), \(E_\alpha=1\). On \(\alpha\ge L\), \(E_\alpha\ge f/\alpha-f^2/(2\alpha^2)\). Integrate \(X_\alpha-M/\alpha\) from \(\alpha_0\) to infinity at fixed smoothing. The negative quadratic tail is bounded in absolute value by \(\int\psi f^2/(2L)\le(n+1)M/2\). Integrating the linear and constant terms up to \(L\) gives
+\[
+ Y:=\int\psi L\le\int\psi f\log L+O(1)
+ \le H+M\log(Y/M)+O(1).
+\]
+The last estimate is Jensen's inequality with probability density \(\psi f/M\). By \eqref{eq:IHlimits} and \(m\le M\le1\), this first gives \(Y=O(1+\ell)\), and then \(Y\le H+O(\log(2+\ell))\). Since \(L\ge|\nabla v|^2/(2v)\), the assertion follows.
+\end{proof}
+
+Taking the scale limit at fixed cutoff, \eqref{eq:IHlimits} gives \((2-\delta)m/2\le\delta m+(n+2)\eta\). Shrink \(U\) onto the fixed compact \(F\) to send \(\eta\) to zero. Hence \(\delta\ge2/3\). Taking \(a\) up to the upper dimension proves Theorem~\ref{thm:upper}, with the carrier obtained as in Section~\ref{sec:prelim}. If the upper dimension is already at most \(n+1\), the carrier claim follows directly.
+
+\input{screen}
+\end{document}
