@@ -1,0 +1,42 @@
+\section{An improved bound under time regularity}\label{sec:time-regular}
+\begin{theorem}[Time-regular patches]\label{thm:lambert}
+Let \(V_0\) be an open region away from the pole in positive elapsed time, and suppose the distributional time derivative \(\partial_tG\) belongs to \(L^p_{\mathrm{loc}}(V_0)\) for some \(p>1\). The restriction \(\mu|_{V_0}\) has a full Borel carrier of parabolic Hausdorff dimension at most
+\[
+ n+\frac{2}{W_0(e^2)}=n+1.2844014081\ldots ,
+\]
+where \(W_0\) is the positive real branch of Lambert's function at \(e^2\). If the assumption holds throughout positive elapsed time, the bound applies to the full finite exit law.
+\end{theorem}
+\begin{proof}
+Argue with a positive-mass compact \(F\subset V_0\) as in Lemma~\ref{lem:contact}, using \(n+1<a<\dimup(\mu|_{V_0})\). The density estimate is for the full \(\mu\): in a precompact neighborhood of \(F\), the small balls cannot see mass outside \(V_0\). By Theorem~\ref{thm:upper} we may also choose \(F\) of ambient Lebesgue measure zero. Use the same \(v,f,\psi,L,\ell\) and write \(\lambda=\max(0,\lambda_{\max}(D_x^2v),-v_t)\).
+
+For an opening \(\alpha\ge L\), the Jacobian has \(n+1\) nonnegative factors with sum \(n+1-f/\alpha\). Remove the smallest factor \(1-\lambda/\alpha\) (if \(\lambda=0\), all factors equal one). Bounding the product of the others by the exponential of the sum of their deviations from one gives
+\[
+ J\le J_0(\lambda/\alpha)e^{-f/\alpha},\qquad J_0(s)=(1-s)e^s .
+\]
+In the integrated area inequality of Lemma~\ref{lem:entropy}, subtract \(f/\alpha\) from the deficit on \(\alpha\ge L\). There the deficit minus \(f/\alpha\) is at least
+\[
+ 1-J_0(\lambda/\alpha)
+ -[1-J_0(\lambda/\alpha)] f/\alpha - f^2/(2\alpha^2).
+\]
+The last two terms integrate in \(\alpha\) in absolute value to \(O_n(f)\): use \(1-J_0(s)\le e s^2/2\), \(\lambda\le L\), and \(f\le(n+1)L\). The remaining lower bound, after integrating also the portion below \(L\), is the same as in the basic entropy proof but with \(L\) replaced on the left by
+\[
+ T(L,\lambda)=L+\int_L^\infty [1-J_0(\lambda/\alpha)]\,d\alpha .
+\]
+For \(0<u<1\) the tangent in \(L\) at \(L=\lambda/u\) has slope \(J_0(u)\) and intercept \((e^u-1)\lambda\), by integration by parts using \(J_0'(s)=-s e^s\). Since \(J_0\) is decreasing, \(T\) is convex in \(L\); the tangent inequality also holds when \(\lambda=0\). The original Jensen bound for \(\int\psi f\log L\) therefore gives
+\[
+ (e^u-1)\int\psi\lambda+(1-u)e^u\int\psi L\le H+o(\ell).
+\]
+
+It remains to bound the curvature term. Set \(g_\epsilon=(|\nabla v|^2+\epsilon^4)^{1/2}\). Differentiating the spatial vector \(\nabla v\log g_\epsilon\) and integrating by parts gives
+\[
+ \int\psi\lambda
+ \ \ge\ -\int\psi f\log g_\epsilon-\int\psi v_t\log g_\epsilon-O_\psi(1).
+\]
+In fact the curvature term in the divergence is \((\nabla v)^TD_x^2v\,\nabla v/g_\epsilon^2\), which is bounded above by \(\lambda\). The term from the spatial derivative of the cutoff is bounded using \(|\nabla v|\,|\log g_\epsilon|\le C(1+|\nabla v|^2)\) and the local gradient-energy estimate used above. In the convolution band of \(F\) we have \(|\nabla v|\le C\epsilon^{1-\delta}\), by differentiating the compactly supported mollifier and using the bound on \(G\) from Lemma~\ref{lem:contact}. In the rest of the cutoff region \(g_\epsilon\le C/\epsilon\) and everywhere \(g_\epsilon\ge\epsilon^2\). Consequently the source term divided by \(\ell\) has lower limit at least \((1-\delta)m-\eta\). The extra time term divided by \(\ell\) is bounded in absolute value by \(C|U|^{1-1/p}\|\partial_tG\|_{L^p(V_1)}\), where \(V_1\Subset V_0\) is a fixed neighborhood of \(\overline U\). This follows from the bounds on the logarithm, Hölder's inequality and convolution contraction on the fixed neighborhood, once the mollifier support is sufficiently small. Keeping \(F\) fixed, shrink \(U\) so that both \(\eta\) and \(|U|\) tend to zero.
+
+Using the lower rate for \(I\) and \(L\ge|\nabla v|^2/(2v)\), the resulting inequality is
+\[
+ (e^u-1)(1-\delta)+(1-u)e^u(2-\delta)/2\le\delta .
+\]
+Taking \(u=2-W_0(e^2)\in(0,1)\) gives \((2-u)e^{-u}=1\) and \(\delta\ge2-2/W_0(e^2)\). Taking \(a\) up to the upper dimension proves the claim. An interior pole has no atom of exit at time zero.
+\end{proof}

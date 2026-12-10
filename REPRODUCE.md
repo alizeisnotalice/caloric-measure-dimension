@@ -2,7 +2,7 @@
 
 ## Build the paper
 
-From the checkout, use TeX Live with `latexmk`, or import [both TeX files](paper/) into Overleaf and select `main.tex` as the main document.
+From the checkout, use TeX Live with `latexmk`, or import [the four TeX files](paper/) into Overleaf and select `main.tex` as the main document.
 
 ```sh
 cd paper
@@ -33,3 +33,7 @@ The scripts do not replay the continuum or stopping-time arguments. Follow the [
 ## Provenance
 
 The originating research revision is [66062a6a](https://github.com/alizeisnotalice/Math-Research-2/tree/66062a6a5ae70b9b5c4434125dd8c449e3b512ac/caloric-measure-dimension) (access may be restricted). The build and replay above use only this checkout and the listed dependencies.
+
+## Revised results
+
+See the [revision supplement](supplement/revision/README.md) for the new checkers and their scopes. The commands above reproduce checks for the original version; the revised headline lower bound uses the shorter-renewal checker.

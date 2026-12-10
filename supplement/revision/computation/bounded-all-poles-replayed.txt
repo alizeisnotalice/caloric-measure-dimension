@@ -1,0 +1,4 @@
+conditional probability of leaving a spatial strip during the test <= 7/262144
+success probability before next spatial midplane >= 25/262144
+success probability per complete time strip >= 1/8192
+planar irregular-set dimension <= 1/33

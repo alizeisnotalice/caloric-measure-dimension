@@ -1,0 +1,3 @@
+minimum intersite distance in gate units 5846006549323611672814739330865132078623730171904
+interpolation error strictly below 2^-120
+true array fractional power loss at least 1/14855280471424563298789490688

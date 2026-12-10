@@ -1,0 +1,6 @@
+Python 3.13.18 SymPy 1.14.0
+native normalization P_j*R_j^n=2^(n*j); spacing exponent tends to n+2
+uniform first-split shell sum and rational capture lower bound 1/[n^n*2^(7n+6)] checked
+space liminf n^2/(n+2), time liminf 2n/(n+2); upper exponents n,2
+exponents tracked by exact integers for 16 stages in n=1..8; finite unit deadline sum=1
+All exact checks passed.

@@ -1,9 +1,12 @@
-# Theorem-to-evidence map
+# Theorem map for the revised draft
 
-The theorem numbers below follow the [manuscript in this repository](../paper/paper.pdf). The scripts check only the calculations listed in the last column.
-
-| Paper item | Analytical proof | Computation and scope |
+| Result | Scope | Proof and checks |
 | --- | --- | --- |
-| Theorem 1: upper carrier dimension at most $n+4/3$ for every $n\ge1$, including the adjoint clock | [Paper, §§2–3](../paper/main.tex); [contact map and integrated deficit](../supplement/proofs/dimension-independent-gap.md). | [Contact Jacobian](../supplement/computation/contact-jacobian.py) checks 72 exact determinant and trace examples. The general identity, area-formula argument and limiting steps are in the text. |
-| Theorem 2: fixed-pole lower example with exit by time 7; submeasure mass $>2^{-15}$ and small-ball exponent $n-1+s_\star$ up to the stated logarithmic factor | [Paper, §4](../paper/screen.tex); [release parameters, transfer and mass bounds](../supplement/proofs/short-spacing.md). | [Short-spacing certificate](../supplement/computation/short-spacing.py) checks the directed quadrature and explicit numerical margins, including $s_\star>2+1/11655$. The passage from the stages to the limiting Brownian exit law is an analytical proof. |
-| Half-space benchmark and two-sided inequality for $d_{\mathrm{cal},n}$ | [Paper, §5](../paper/screen.tex). The half-space benchmark uses the reflection principle and Gaussian density; the two-sided inequality combines the two theorems. | No additional script required for these deductions. |
+| Theorem 1 | Arbitrary open set and either clock: upper Hausdorff dimension at most \(n+4/3\). | [Main article](../paper/main.tex), basic contact-map estimate. |
+| Theorem 2(1) | One fixed pole per dimension, \(d_{\mathrm{cal},n}>n+1+1/4170\). | [Lower construction](../paper/screen.tex), [renewal proof and certificate](../supplement/revision/proofs/shorter-renewal.md). |
+| Theorem 2(2), Corollary 1 | One bounded connected domain per dimension, every pole and both clocks; negative answer in dimensions one and two to Badger–Genschaw Question 6.4. | [Bounded construction](../paper/extensions.tex), [regularity and first hits](../supplement/revision/proofs/bounded-all-poles.md), [Perron identification](../supplement/revision/proofs/regular-extremizer.md). |
+| Theorem 3 | Uniqueness only among normalized first-jet contact maps in the stated ansatz. | [Main article](../paper/main.tex), algebraic calculation. |
+| Theorem 4 | Improved upper bound \(n+2/W_0(e^2)\) on patches with \(\partial_tG\in L^p_{\mathrm{loc}}\), \(p>1\). | [Time-regular proof](../paper/time-regular.tex), localized determinant and curvature estimates. |
+| Corollary 2 | Upper Hausdorff dimension \(n\) and packing dimension \(n+2\) on every positive-mass set of a single exit law. | [Packing construction](../paper/extensions.tex), [additional notes](../supplement/revision/proofs/packing-extreme-exit.md). |
+
+[Replay the arithmetic](../supplement/revision/README.md). The scripts do not prove the analytic transfer statements.

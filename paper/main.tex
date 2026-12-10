@@ -2,8 +2,8 @@
 \usepackage{amsmath,amssymb,mathtools}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
-\newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
 \newcommand{\R}{\mathbb R}
 \newcommand{\Pp}{\mathbb P}
 \newcommand{\E}{\mathbb E}
@@ -19,7 +19,7 @@
 \begin{document}
 \raggedbottom
 \begin{abstract}
-The finite first-exit law of space-time Brownian motion from an arbitrary open subset of \(\R^n\times\R\) has a full Borel carrier of parabolic Hausdorff dimension at most \(n+4/3\). The bound uses a nonnegative survival density and a space-time contact map. In one space dimension we construct a time-dependent Cantor obstacle whose exit law has upper parabolic Hausdorff dimension strictly greater than \(2+1/11655\). The paths start at a fixed pole and exit by a deterministic deadline. A positive part of the actual exit law obeys a quantitative small-ball estimate. Independent spatial Brownian coordinates lift this lower bound to every space dimension.
+The finite first-exit law of space-time Brownian motion from an arbitrary open subset of \(\R^n\times\R\) has a full Borel carrier of parabolic Hausdorff dimension at most \(n+4/3\). The bound uses a nonnegative survival density and a space-time contact map. In every spatial dimension \(n\ge1\) we construct a finite exit law of upper parabolic Hausdorff dimension strictly greater than \(n+1+1/4170\). A separate bounded connected domain, regular in both time directions outside a heat-polar subset of its essential boundary, has dimension strictly greater than \(n+1\) on every positive-mass part of every pole's exit law in either time direction. This answers Badger--Genschaw's Question 6.4 negatively for \(n=1,2\). We also give an example with full ambient parabolic packing dimension \(n+2\) and upper parabolic Hausdorff dimension \(n\).
 \end{abstract}
 \maketitle
 
@@ -37,22 +37,38 @@ Badger and Genschaw proved an upper bound \(n+2-\beta_n\), \(\beta_n>0\), for ca
 For every \(n\ge1\), every open \(\Omega\subset\R^{n+1}\), and every pole, the finite exit measure has a full Borel carrier of parabolic Hausdorff dimension at most \(n+4/3\). The same statement holds for the adjoint clock.
 \end{theorem}
 
-\begin{theorem}\label{thm:lower}
-Set \(\theta=2^{-17}\), \(\gamma=1/45912000\), and
+\begin{theorem}[Quantitative and regular-domain lower examples]\label{thm:lower}
+For every \(n\ge1\) the following hold.
+\begin{enumerate}
+\item Set \(\theta=5/2^{19}\), \(\gamma=68171701/10^{15}\), and
 \[
- s_\star=2-\frac{\log(1-\gamma)}{48\theta\log 2}.
+ s_\star=2-\frac{\log(1-\gamma)}{43\theta\log 2}.
 \]
-For each \(n\ge1\) there is an open set and a fixed pole with exit duration at most seven. Its first-exit law dominates a measure \(\sigma_n\) of mass greater than \(2^{-15}\) satisfying
+There is an open set and a fixed pole with exit duration at most seven, whose first-exit law dominates a submeasure \(\sigma_n\) of mass greater than \(2^{-15}\) satisfying
 \[
  \sigma_n(B_p(z,r))\le C_n r^{n-1+s_\star}[\log(e/r)]^{16+6/\theta},
  \qquad 0<r\le1 .
 \]
-In particular \(n+1+1/11655<n-1+s_\star\le d_{\mathrm{cal},n}\).
+In particular \(n+1+1/4170<n-1+s_\star\le d_{\mathrm{cal},n}\).
+\item A single bounded connected domain is invariant under time reflection. Its essential boundary is regular off a heat-polar set for each clock. For every interior pole and either clock, the exit occurs within two time units and every positive-mass Borel set for the exit law has parabolic Hausdorff dimension at least
+\[
+ n+1-\frac{\log(1-\theta_0/560)}{66\theta_0\log2},
+ \qquad \theta_0=2^{-21}.
+\]
+This quantity is strictly greater than \(n+1+1/26000\).
+\end{enumerate}
+The two assertions use different constructions and different exponents.
 \end{theorem}
+
+\begin{corollary}[Badger--Genschaw, Question 6.4 in low dimensions]\label{cor:BG}
+Let \(\beta_n^{\mathrm{BG}}\) be the optimal caloric deficit in the class of \cite[Theorem~1.1(ii)]{BG} and \(b_n\) the elliptic Bourgain deficit. Then
+\(\beta_n^{\mathrm{BG}}<b_n\) for \(n=1,2\).
+\end{corollary}
+Indeed, Theorem~\ref{thm:lower}(2) gives \(\beta_n^{\mathrm{BG}}<1\) in these dimensions. Here \(b_1=1\) by interval exit, and \(b_2=1\) by the planar dimension bound and a disk example, as recalled in \cite[Section~6]{BG}. The unrestricted fixed-pole statement alone would not justify the comparison without a transfer to the regularity class.
 
 The upper bound adapts the supporting-paraboloid argument of Colbrook and Sadeghi \cite[Section~3]{CS}. The temporal component of the contact map makes the trace term equal to the heat operator applied to the survival density. In the lower construction, opening a pair of adjacent absorbers redistributes the exit flux between the two sites. A strict power estimate persists when the pairs are replaced by compact Cantor groups and when an earlier clock reopens during the Brownian run.
 
-Section~\ref{sec:prelim} fixes the clock and density conventions. Sections~\ref{sec:upper} and~\ref{sec:lower} prove the upper bound and construct the lower example. The detailed transition-kernel estimates and arithmetic for the construction are part of the accompanying \href{https://github.com/alizeisnotalice/caloric-measure-dimension/tree/main/supplement}{proof supplement}. Section~\ref{sec:app} gives consequences at the codimension-one threshold.
+Section~\ref{sec:prelim} fixes the clock and density conventions. Sections~\ref{sec:upper} and~\ref{sec:lower} prove the upper bound and construct the lower example. The detailed transition-kernel estimates and arithmetic for the construction are part of the accompanying proof supplement bundled with this manuscript. Sections~\ref{sec:regular} and~\ref{sec:packing} treat regular domains and packing dimension, respectively. Section~\ref{sec:app} lists open questions.
 
 \section{Preliminaries}\label{sec:prelim}
 Translate the pole to zero and work in elapsed time, so the process is \((\sqrt2 B_t,t)\). Reflection and translation are isometries. We use parabolic boxes \(Q(z,r)=\{w:d_*(z,w)<r\}\) with \(d_*((x,t),(y,u))=\max(|x-y|,\sqrt{|t-u|})\). Then \(d_*\le d_p\le 2d_*\).
@@ -132,5 +148,19 @@ The last estimate is Jensen's inequality with probability density \(\psi f/M\). 
 
 Taking the scale limit at fixed cutoff, \eqref{eq:IHlimits} gives \((2-\delta)m/2\le\delta m+(n+2)\eta\). Shrink \(U\) onto the fixed compact \(F\) to send \(\eta\) to zero. Hence \(\delta\ge2/3\). Taking \(a\) up to the upper dimension proves Theorem~\ref{thm:upper}, with the carrier obtained as in Section~\ref{sec:prelim}. If the upper dimension is already at most \(n+1\), the carrier claim follows directly.
 
+\begin{theorem}[Rigidity within a contact-map ansatz]\label{prop:contact-rigidity}
+Fix \(\alpha>0\) and the spatial map \(y=x-\nabla v/\alpha\). Consider smooth time components \(b=t+B(v,\nabla v)\) with \(B(0,0)=0\), on the jet region \(v>|\nabla v|^2/(2\alpha)\), and require the following identities for all smooth jets: after subtracting a linear combination of the \(dy_i\) from \(db\), the spatial differential vanishes; the trace of the resulting spatial and temporal factors is \(n+1-(\Delta v-v_t)/\alpha\). Then
+\[
+ B(v,p)=v/\alpha-|p|^2/(2\alpha^2).
+\]
+Here the normalization is understood by continuous extension at the zero jet.
+\end{theorem}
+\begin{proof}
+Write \(p=\nabla v\), so \(dp=\alpha(dx-dy)\). The spatial coefficient modulo \(dy\) in \(db\) is \(B_v p+\alpha\nabla_p B\). It vanishes precisely when \(B\) is constant in \(p\) at fixed \(v-|p|^2/(2\alpha)\), as follows by differentiating \(B(w+|p|^2/(2\alpha),p)\) at fixed \(w>0\). The temporal coefficient modulo \(dy\) is \(1+B_v v_t\); matching the trace for all \(v_t\) forces \(B_v=1/\alpha\). The zero-jet normalization fixes the additive constant.
+\end{proof}
+
+This proposition does not rule out other contact maps. The bound \(n+4/3\) is the endpoint of the scalar inference using only \(I/2\le H+o(\ell)\) and the two rates in \eqref{eq:IHlimits}: these inequalities allow equality of the rates at \(\delta=2/3\). An improvement needs further quantitative information.
+
+\input{time-regular}
 \input{screen}
 \end{document}
