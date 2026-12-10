@@ -1,5 +1,7 @@
 # A uniform dimension gap and a supercritical example for caloric exit measure
 
+**Authors:** Yibo Peng · Haotian Tang · Zhihao Zheng (alphabetical by family name)
+
 This research manuscript studies finite Brownian first-exit laws from arbitrary open space-time sets. In every space dimension $n\ge 1$ it gives
 
 $$
