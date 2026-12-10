@@ -37,4 +37,4 @@ Here dimension is measured in the parabolic metric, not the Euclidean metric. Th
 | [`supplement/`](supplement/README.md) | Detailed analytic proofs, numerical certificates, and recorded outputs. |
 | [`REPRODUCE.md`](REPRODUCE.md) | PDF build and certificate replay instructions, with the scope of each check. |
 
-The proof is presented in the manuscript and supplement. The Python checks cover specific calculations; this repository does not contain a Lean formalization.
+The complete arguments are in the manuscript and supplement. The Python checks cover specific calculations; the [Lean 4 development](lean/README.md) covers Theorem 3 and selected supporting lemmas.
