@@ -14,6 +14,8 @@ Here $d_{\mathrm{cal},n}$ is the supremum of the upper parabolic Hausdorff dimen
 
 For the additional analytic notes and checks, see the [revision supplement](supplement/revision/README.md).
 
+**Lean 4:** [Theorem 3 and supporting lemmas](lean/README.md) are machine-checked. The full caloric exit-measure bounds and the packing construction are not yet formalized.
+
 ## Main results
 
 | Paper | Statement |

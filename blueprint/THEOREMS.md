@@ -10,3 +10,5 @@
 | Corollary 2 | Upper Hausdorff dimension \(n\) and packing dimension \(n+2\) on every positive-mass set of a single exit law. | [Packing construction](../paper/extensions.tex), [additional notes](../supplement/revision/proofs/packing-extreme-exit.md). |
 
 [Replay the arithmetic](../supplement/revision/README.md). The scripts do not prove the analytic transfer statements.
+
+[Lean coverage and independent replay](../lean/README.md): Theorem 3 is formalized; the other main results have only selected ingredients or no Lean coverage.
