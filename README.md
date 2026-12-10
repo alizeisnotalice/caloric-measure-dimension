@@ -6,25 +6,24 @@ This research manuscript studies finite Brownian first-exit laws from arbitrary 
 \]
 Here \(d_{\mathrm{cal},n}\) is the supremum of the upper parabolic Hausdorff dimension of the finite first-exit law. The upper bound uses a space-time contact argument. The lower bound comes from an intermittent Cantor obstacle with a fixed pole and a deterministic deadline.
 
-[Read the paper (PDF)](paper/paper.pdf) · [LaTeX source](paper/main.tex) · [Proof supplement](supplement/README.md)
+**Read:** [Paper (PDF)](paper/paper.pdf) · [LaTeX source](paper/main.tex) · [Proof roadmap](blueprint/README.md) · [Theorem map](blueprint/THEOREMS.md) · [Reproduction guide](REPRODUCE.md)
 
-## Build and reproduce
+## Main results
 
-Build the PDF with TeX Live or import the two source files in [paper](paper/) into Overleaf. The manuscript uses the AMS article layout based on the [official Transactions of the AMS template](https://www.overleaf.com/latex/templates/latex-template-for-the-transactions-of-the-american-mathematical-society-tran/npwzfcrcktjz).
+| Paper | Statement |
+| --- | --- |
+| Theorem 1: universal upper bound | In every space dimension $n \ge 1$, the finite first-exit measure from an arbitrary open space-time set has a full Borel carrier of parabolic Hausdorff dimension at most $n+4/3$. The same bound holds for the adjoint clock. |
+| Theorem 2: explicit lower example | In every space dimension $n \ge 1$, a fixed-pole domain with exit by time seven has a first-exit submeasure of mass greater than $2^{-15}$ obeying the paper's small-ball estimate. In particular, $d_{\mathrm{cal},n}>n+1+1/11655$. |
 
-~~~sh
-cd paper
-latexmk -pdf -halt-on-error -outdir=build main.tex
-~~~
+Here dimension is measured in the parabolic metric, not the Euclidean metric. The paper does not determine the optimal dimension.
 
-To reproduce the two main calculations, run from the repository root with Python 3 and the pinned dependencies in an active virtual environment.
+## Repository guide
 
-~~~sh
-python -m pip install -r requirements.txt
-python -B supplement/computation/short-spacing.py
-python -B supplement/computation/contact-jacobian.py
-~~~
+| Path | Contents |
+| --- | --- |
+| [`paper/`](paper/) | Manuscript PDF and TeX sources. |
+| [`blueprint/`](blueprint/) | Reading order, proof dependencies, and theorem-to-evidence map. |
+| [`supplement/`](supplement/README.md) | Detailed analytic proofs, numerical certificates, and recorded outputs. |
+| [`REPRODUCE.md`](REPRODUCE.md) | PDF build and certificate replay instructions, with the scope of each check. |
 
-The recorded output is in the supplement. The scripts certify the numerical inequalities for the lower bound and check the contact-map Jacobian algebra. The continuum and stopping-time arguments are given in the paper and the linked proof supplement.
-
-The source results and supplementary proofs are based on the caloric-measure-dimension project at [source revision 66062a6a](https://github.com/alizeisnotalice/Math-Research-2/tree/66062a6a5ae70b9b5c4434125dd8c449e3b512ac/caloric-measure-dimension). The optimal dimension gap remains open.
+The proof is presented in the manuscript and supplement. The Python checks cover specific calculations; this repository does not contain a Lean formalization.
